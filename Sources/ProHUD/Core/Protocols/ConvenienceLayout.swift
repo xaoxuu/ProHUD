@@ -7,6 +7,7 @@
 
 import UIKit
 
+@MainActor
 public protocol ConvenienceLayout {
     
     // MARK: 增加

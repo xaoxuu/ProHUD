@@ -205,6 +205,7 @@ extension CapsuleTarget {
     
 }
 
+@MainActor
 public class CapsuleManager: NSObject {
     
     /// 查找HUD实例

@@ -149,7 +149,7 @@ class DemoAlertVC: ListVC {
                         guard let alert = vc as? AlertTarget else {
                             return
                         }
-                        func createLine() -> UIView {
+                        @MainActor func createLine() -> UIView {
                             let v = UIView()
                             v.backgroundColor = UIColor("#f2f2f2")
                             return v
@@ -298,7 +298,7 @@ class DemoAlertVC: ListVC {
         }
         list.add(title: "实例管理") { section in
             section.add(title: "多层级弹窗") {
-                func f(i: Int) {
+                @MainActor func f(i: Int) {
                     Alert { alert in
                         alert.vm = .title("第\(i)次弹").message("每次都是一个新的实例覆盖在上一个弹窗上面，而背景不会叠加变深。")
                         alert.add(action: "取消", style: .gray)
@@ -310,7 +310,7 @@ class DemoAlertVC: ListVC {
                 f(i: 1)
             }
             section.add(title: "弹出loading，如果已经存在就更新") {
-                func f(i: Int) {
+                @MainActor func f(i: Int) {
                     Alert(.identifier("haha")) { alert in
                         if i < 2 {
                             alert.vm = .loading.title("第\(i)次弹")

@@ -137,6 +137,7 @@ fileprivate extension AlertTarget {
 }
 
 
+@MainActor
 public class AlertManager: NSObject {
     
     /// 查找HUD实例

@@ -7,6 +7,7 @@
 
 import Foundation
 
+@MainActor
 public protocol CommonLayout: BaseController {
     func reloadData()
 }

@@ -4,6 +4,8 @@
 
 **一个易于上手又完全可定制化的专业HUD库**（内含Toast、Alert、Sheet三件套）
 
+系统要求为 iOS 15.0 及以上，使用 Swift 6.0 及以上工具链接入。HUD 的创建、配置和更新均在主 actor（`@MainActor`）上执行。
+
 文档：<https://xaoxuu.com/wiki/prohud/>
 
 <br>

@@ -15,6 +15,7 @@ extension UIImage {
 
 
 /// 是否是竖屏(紧凑布局)模式
+@MainActor
 var isPortrait: Bool {
     if AppContext.appBounds.width < 450 {
         return true
@@ -27,6 +28,7 @@ var isPortrait: Bool {
     return false
 }
 
+@MainActor
 var isPhonePortrait: Bool {
     UIDevice.current.userInterfaceIdiom == .phone && (AppContext.windowScene?.interfaceOrientation.isPortrait == true)
 }

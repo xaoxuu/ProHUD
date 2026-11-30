@@ -23,9 +23,9 @@ open class ToastProvider: HUDProviderType {
             return
         }
         Task { @MainActor in
-            let t = await Target()
+            let t = Target()
             initializer(t)
-            await t.push()
+            t.push()
         }
     }
     

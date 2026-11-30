@@ -1,10 +1,10 @@
-// swift-tools-version:5.6
+// swift-tools-version: 6.0
 
 import PackageDescription
 
 let package = Package(
     name: "ProHUD",
-    platforms: [.iOS(.v13)],
+    platforms: [.iOS(.v15)],
     products: [
         .library(name: "ProHUD", targets: ["ProHUD"]),
     ],
@@ -17,5 +17,6 @@ let package = Package(
             dependencies: ["SnapKit"],
             resources: [.process("Resources/ProHUD.xcassets")]
         )
-    ]
+    ],
+    swiftLanguageModes: [.v6]
 )

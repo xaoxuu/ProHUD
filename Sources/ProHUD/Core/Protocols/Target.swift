@@ -7,6 +7,7 @@
 
 import UIKit
 
+@MainActor
 @objc public protocol HUDControllerType {
     @objc func push()
     @objc func pop()

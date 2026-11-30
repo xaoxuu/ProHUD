@@ -8,6 +8,7 @@
 import UIKit
 
 /// 加载动画
+@MainActor
 public protocol LoadingAnimation: BaseController {
     
     var imageView: UIImageView { get }

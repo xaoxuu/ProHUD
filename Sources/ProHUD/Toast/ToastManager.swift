@@ -111,6 +111,7 @@ extension ToastTarget {
 
 // MARK: - layout
 
+@MainActor
 fileprivate var updateToastsLayoutWorkItem: DispatchWorkItem?
 
 fileprivate extension ToastWindow {
@@ -167,6 +168,7 @@ extension ToastWindow {
     }
 }
 
+@MainActor
 public class ToastManager: NSObject {
     
     /// 查找HUD实例

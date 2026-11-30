@@ -7,6 +7,7 @@
 
 import UIKit
 
+@MainActor
 open class CommonConfiguration: NSObject {
     
     /// 全局功能开关

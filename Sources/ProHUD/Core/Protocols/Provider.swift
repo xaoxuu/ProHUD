@@ -7,6 +7,7 @@
 
 import UIKit
 
+@MainActor
 public protocol HUDProviderType {
     
     associatedtype ViewModel = HUDViewModelType

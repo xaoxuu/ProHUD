@@ -9,13 +9,13 @@ import UIKit
 
 struct Row {
     var title: String
-    var action: () -> Void
+    var action: @MainActor () -> Void
 }
 
 struct Section {
     var title: String
     var rows = [Row]()
-    mutating func add(title: String, action: @escaping () -> Void) {
+    mutating func add(title: String, action: @escaping @MainActor () -> Void) {
         rows.append(.init(title: title, action: action))
     }
 }

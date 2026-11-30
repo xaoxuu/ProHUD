@@ -10,6 +10,7 @@ import UIKit
 public protocol HUDViewModelType {}
 
 /// 数据模型
+@MainActor
 open class BaseViewModel: NSObject, HUDViewModelType {
     
     /// 在创建target之前临时暂存的id
@@ -81,9 +82,10 @@ open class BaseViewModel: NSObject, HUDViewModelType {
         cancelTimer()
         if let duration = duration {
             if duration > 0 {
-                let timer = Timer(timeInterval: duration, repeats: false, block: { [weak self] t in
-                    if let vc = self?.vc as? any HUDTargetType {
-                        vc.pop()
+                let timer = Timer(timeInterval: duration, repeats: false, block: { [weak self] _ in
+                    // This timer is scheduled exclusively on RunLoop.main.
+                    MainActor.assumeIsolated {
+                        (self?.vc as? any HUDTargetType)?.pop()
                     }
                 })
                 RunLoop.main.add(timer, forMode: .common)

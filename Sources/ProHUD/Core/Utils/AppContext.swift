@@ -14,7 +14,7 @@ extension UIView: Workspace {}
 extension UIViewController: Workspace {}
 
 extension Workspace {
-    var windowScene: UIWindowScene? {
+    @MainActor var windowScene: UIWindowScene? {
         if let self = self as? UIWindowScene {
             return self
         } else if let self = self as? UIWindow {
@@ -28,6 +28,7 @@ extension Workspace {
     }
 }
 
+@MainActor
 public struct AppContext {
     
     private static var storedAppWindowScene: UIWindowScene?

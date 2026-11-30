@@ -7,6 +7,7 @@
 
 import Foundation
 
+@MainActor
 func consolePrint(_ items: Any...) {
     #if DEBUG
     guard CommonConfiguration.enablePrint else { return }

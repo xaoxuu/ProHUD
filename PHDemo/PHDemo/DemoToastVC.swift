@@ -9,24 +9,26 @@ import UIKit
 import ProHUD
 
 
+@MainActor
 func updateProgress(in duration: TimeInterval, callback: @escaping (_ percent: CGFloat) -> Void, completion: (() -> Void)?) {
-    let s = DispatchSemaphore(value: 1)
-    DispatchQueue.global().async {
-        let total = 50
-        for i in 0 ... total {
-            s.wait()
-            DispatchQueue.main.async {
-                callback(CGFloat(i)/CGFloat(total))
-                DispatchQueue.main.asyncAfter(deadline: .now() + (duration / TimeInterval(total))) {
-                    s.signal()
-                    if i == total {
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
-                            completion?()
-                        }
-                    }
-                }
+    let steps = 50
+    let interval = duration / TimeInterval(steps)
+
+    func update(step: Int) {
+        callback(CGFloat(step) / CGFloat(steps))
+        if step < steps {
+            DispatchQueue.main.asyncAfter(deadline: .now() + interval) {
+                update(step: step + 1)
+            }
+        } else {
+            DispatchQueue.main.asyncAfter(deadline: .now() + interval + 0.2) {
+                completion?()
             }
         }
+    }
+
+    DispatchQueue.main.async {
+        update(step: 0)
     }
 }
 
@@ -56,9 +58,9 @@ class TestToast: HUDProviderType {
             return
         }
         Task {
-            let t = await Target()
+            let t = Target()
             initializer(t)
-            await t.push()
+            t.push()
         }
     }
     
@@ -280,7 +282,7 @@ class DemoToastVC: ListVC {
                 }
             }
             section.add(title: "圆角半径") {
-                func foo() {
+                @MainActor func foo() {
                     Toast { toast in
                         toast.vm = .title("圆角半径").message("可以在共享配置中设置，则全局生效")
                         toast.add(action: "8", style: .gray) { toast in
@@ -382,7 +384,7 @@ class DemoToastVC: ListVC {
             }
             
             section.add(title: "共享配置") {
-                func foo() {
+                @MainActor func foo() {
                     Toast { toast in
                         toast.title = "共享配置"
                         toast.vm?.message = "建议在App启动后进行通用配置设置，所有实例都会先拉取通用配置为默认值，修改这些配置会影响到所有实例。"
@@ -415,6 +417,7 @@ class DemoToastVC: ListVC {
 
 }
 
+@MainActor
 fileprivate func testAlert() {
     Alert { alert in
         alert.title = "处理点击事件"

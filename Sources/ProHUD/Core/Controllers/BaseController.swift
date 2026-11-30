@@ -40,7 +40,12 @@ open class BaseController: UIViewController {
     }
     
     deinit {
-        consolePrint("👌", self, "deinit")
+        #if DEBUG
+        let description = String(describing: self)
+        DispatchQueue.main.async {
+            consolePrint("👌", description, "deinit")
+        }
+        #endif
     }
     
     override open func viewDidLoad() {
