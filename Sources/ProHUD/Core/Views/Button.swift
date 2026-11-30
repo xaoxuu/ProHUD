@@ -13,13 +13,42 @@ open class Button: UIButton {
     
     public internal(set) var action: Action?
     
-    var customEdgeInset: UIEdgeInsets {
-        .init(top: 12, left: 24, bottom: 12, right: 24)
+    var customEdgeInset: NSDirectionalEdgeInsets {
+        .init(top: 12, leading: 24, bottom: 12, trailing: 24)
     }
     
+    @available(iOS, deprecated: 15.0, message: "Use configuration?.contentInsets")
+    open override var contentEdgeInsets: UIEdgeInsets {
+        get {
+            guard let insets = configuration?.contentInsets else { return super.contentEdgeInsets }
+            let rtl = effectiveUserInterfaceLayoutDirection == .rightToLeft
+            return .init(top: insets.top, left: rtl ? insets.trailing : insets.leading,
+                         bottom: insets.bottom, right: rtl ? insets.leading : insets.trailing)
+        }
+        set {
+            guard configuration != nil else {
+                super.contentEdgeInsets = newValue
+                return
+            }
+            let rtl = effectiveUserInterfaceLayoutDirection == .rightToLeft
+            configuration?.contentInsets = .init(top: newValue.top, leading: rtl ? newValue.right : newValue.left,
+                                                 bottom: newValue.bottom, trailing: rtl ? newValue.left : newValue.right)
+        }
+    }
+
     public override init(frame: CGRect) {
         super.init(frame: frame)
-        contentEdgeInsets = customEdgeInset
+        var configuration = UIButton.Configuration.plain()
+        configuration.background = .clear()
+        configuration.contentInsets = customEdgeInset
+        configuration.titleTextAttributesTransformer = .init { [weak self] attributes in
+            var attributes = attributes
+            // Keep titleLabel customizations and state-specific title colors.
+            attributes.font = self?.titleLabel?.font
+            attributes.foregroundColor = self?.currentTitleColor
+            return attributes
+        }
+        self.configuration = configuration
         addTarget(self, action: #selector(self._onTouchUp(_:)), for: [.touchUpInside, .touchUpOutside])
         addTarget(self, action: #selector(self._onTouchDown(_:)), for: .touchDown)
         addTarget(self, action: #selector(self._onTouchUpInside(_:)), for: .touchUpInside)
@@ -59,8 +88,8 @@ open class Button: UIButton {
         case .plain(let textColor):
             setTitleColor(textColor, for: .normal)
             backgroundColor = .none
-            contentEdgeInsets.top = 0
-            contentEdgeInsets.bottom = 0
+            configuration?.contentInsets.top = 0
+            configuration?.contentInsets.bottom = 0
         }
         config.customButton?(self)
     }

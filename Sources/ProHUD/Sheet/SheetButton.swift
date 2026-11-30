@@ -9,8 +9,8 @@ import UIKit
 
 public class SheetButton: Button {
     
-    override var customEdgeInset: UIEdgeInsets {
-        .init(top: 14, left: 28, bottom: 14, right: 28)
+    override var customEdgeInset: NSDirectionalEdgeInsets {
+        .init(top: 14, leading: 28, bottom: 14, trailing: 28)
     }
     
     public override func update(config: CommonConfiguration, action: Action) {

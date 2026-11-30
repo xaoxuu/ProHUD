@@ -9,8 +9,8 @@ import UIKit
 
 public class AlertButton: Button {
     
-    override var customEdgeInset: UIEdgeInsets {
-        .init(top: 12, left: 24, bottom: 12, right: 24)
+    override var customEdgeInset: NSDirectionalEdgeInsets {
+        .init(top: 12, leading: 24, bottom: 12, trailing: 24)
     }
     
     public override func update(config: CommonConfiguration, action: Action) {

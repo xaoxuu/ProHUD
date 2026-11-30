@@ -155,8 +155,8 @@ class DemoAlertVC: ListVC {
                             return v
                         }
                         let btn1 = alert.add(action: "确认，以后不需要再提醒", style: .plain(textColor: UIColor("#14cccc")))
-                        btn1.contentEdgeInsets.top = 16 + 1 // 间距 + 线的高度
-                        btn1.contentEdgeInsets.bottom = 16
+                        btn1.configuration?.contentInsets.top = 16 + 1 // 间距 + 线的高度
+                        btn1.configuration?.contentInsets.bottom = 16
                         let line1 = createLine()
                         btn1.insertSubview(line1, at: 0)
                         line1.snp.makeConstraints { make in

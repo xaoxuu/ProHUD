@@ -88,7 +88,13 @@ extension AppContext {
     
     /// 所有的窗口
     static var windows: [UIWindow] {
-        windowScene?.windows ?? UIApplication.shared.windows
+        if let windowScene {
+            return windowScene.windows
+        }
+        if let window = UIApplication.shared.delegate?.window ?? nil, window.windowScene == nil {
+            return [window]
+        }
+        return []
     }
     
     /// 可见的窗口
